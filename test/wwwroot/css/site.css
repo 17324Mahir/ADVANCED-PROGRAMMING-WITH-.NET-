@@ -1,0 +1,165 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #212529;
+    background: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding-inline: 12px;
+}
+
+header {
+    border-bottom: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
+}
+
+.navbar, .navbar ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar {
+    min-height: 56px;
+    padding-block: 8px;
+    gap: 4px 16px;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: #0d6efd;
+}
+
+.navbar a {
+    display: block;
+    color: #212529;
+    text-decoration: none;
+    padding: 6px 8px;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.navbar .brand {
+    padding-left: 0;
+    font-size: 1.25rem;
+}
+
+main {
+    flex: 1;
+    padding-block: 16px 40px;
+}
+
+h1, h2 {
+    margin: 0 0 8px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+.welcome {
+    text-align: center;
+}
+
+.welcome h1 {
+    font-size: clamp(2.75rem, 5vw, 3.5rem);
+    font-weight: 300;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th, .table td {
+    padding: 8px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.actions {
+    display: flex;
+    gap: 4px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.btn-warning {
+    color: #000;
+    background: #ffc107;
+}
+
+.btn-danger {
+    color: #fff;
+    background: #dc3545;
+}
+
+.btn-warning:hover {
+    background: #ffca2c;
+}
+
+.btn-danger:hover {
+    background: #bb2d3b;
+}
+
+footer {
+    padding-block: 16px;
+    color: #5c636a;
+    border-top: 1px solid #dee2e6;
+}
+
+:focus-visible {
+    outline: 3px solid #0758ce;
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 12px;
+    padding: 8px 12px;
+    background: #fff;
+    transform: translateY(-120%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
