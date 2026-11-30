@@ -22,46 +22,46 @@ namespace MyFirstWebAPI.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("MyFirstWebAPI.Models.Student", b =>
+            modelBuilder.Entity("MyFirstWebAPI.Model.Student", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<Guid>("id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<string>("Department")
+                    b.Property<string>("department")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("department");
 
-                    b.Property<string>("Email")
+                    b.Property<string>("email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("email");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("name")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("name");
 
-                    b.Property<string>("PasswordHash")
+                    b.Property<string>("passwordHash")
                         .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("password");
 
-                    b.HasKey("Id");
+                    b.HasKey("id");
 
                     b.ToTable("students");
 
                     b.HasData(
                         new
                         {
-                            Id = new Guid("196069a1-37cd-4bb1-84c2-bdcb97e315d3"),
-                            Department = "CSE",
-                            Email = "rahman1@aiub.edu",
-                            Name = "Mr Rahman 101",
-                            PasswordHash = "AQAAAAIAAYagAAAAENeCLnpTHYG+R00h4DEja1wKNtsLT1M5EwY8hT7NvWbZcyAqVxkKb4aMA+aOvgmq7Q=="
+                            id = new Guid("196069a1-37cd-4bb1-84c2-bdcb97e315d3"),
+                            department = "CSE",
+                            email = "rahman1@aiub.edu",
+                            name = "Mr Rahman 101",
+                            passwordHash = "AQAAAAIAAYagAAAAENeCLnpTHYG+R00h4DEja1wKNtsLT1M5EwY8hT7NvWbZcyAqVxkKb4aMA+aOvgmq7Q=="
                         });
                 });
 #pragma warning restore 612, 618

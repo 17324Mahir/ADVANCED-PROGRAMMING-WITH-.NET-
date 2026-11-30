@@ -1,45 +1,67 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using MyFirstWebAPI.DTOs;
 using MyFirstWebAPI.EF;
-using MyFirstWebAPI.Models;
 
-namespace MyFirstWebAPI.Controllers;
-
-[Route("Student")]
-public class StudentController(AppDbContext context) : Controller
+namespace MyFirstWebAPI.Controllers
 {
-    [HttpGet("")]
-    [HttpGet("Index")]
-    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    [Route("Student")]
+    public class StudentController : Controller
     {
-        var students = await context.Students
-            .OrderBy(student => student.Name)
-            .ThenBy(student => student.Id)
-            .Select(StudentListItem.Projection)
-            .ToListAsync(cancellationToken);
+        private readonly AppDbContext _context;
 
-        return View(students);
-    }
+        public StudentController(AppDbContext context)
+        {
+            _context = context;
+        }
 
-    [HttpPost("Update/{id:guid}")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Update([FromRoute] Guid id, CancellationToken cancellationToken)
-    {
-        var updated = await context.Students
-            .Where(student => student.Id == id)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(student => student.Department, "CNCS"), cancellationToken);
+        [HttpGet("")]
+        [HttpGet("Index")]
+        public IActionResult Index()
+        {
+            var students = _context.Students
+                .OrderBy(s => s.name)
+                .ThenBy(s => s.id)
+                .Select(s => new StudentDto
+                {
+                    id = s.id,
+                    name = s.name,
+                    department = s.department,
+                    email = s.email
+                })
+                .ToList();
 
-        return updated == 0 ? NotFound() : RedirectToAction(nameof(Index));
-    }
+            return View(students);
+        }
 
-    [HttpPost("Delete/{id:guid}")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete([FromRoute] Guid id, CancellationToken cancellationToken)
-    {
-        var deleted = await context.Students
-            .Where(student => student.Id == id)
-            .ExecuteDeleteAsync(cancellationToken);
+        [HttpPost("Update/{id:guid}")]
+        [ValidateAntiForgeryToken]
+        public IActionResult Update([FromRoute] Guid id)
+        {
+            var student = _context.Students.FirstOrDefault(s => s.id == id);
+            if (student == null)
+            {
+                return NotFound();
+            }
 
-        return deleted == 0 ? NotFound() : RedirectToAction(nameof(Index));
+            student.department = "CNCS";
+            _context.Entry(student).Property(s => s.department).IsModified = true;
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost("Delete/{id:guid}")]
+        [ValidateAntiForgeryToken]
+        public IActionResult Delete([FromRoute] Guid id)
+        {
+            var student = _context.Students.FirstOrDefault(s => s.id == id);
+            if (student == null)
+            {
+                return NotFound();
+            }
+
+            _context.Students.Remove(student);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
     }
 }

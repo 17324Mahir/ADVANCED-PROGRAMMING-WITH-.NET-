@@ -1,4 +1,4 @@
-@model IReadOnlyList<StudentListItem>
+@model List<StudentDto>
 @{
     ViewData["Title"] = "Student List";
 }
@@ -21,16 +21,16 @@
             @foreach (var student in Model)
             {
                 <tr>
-                    <td>@student.Name</td>
-                    <td>@student.Department</td>
-                    <td>@student.Email</td>
+                    <td>@student.name</td>
+                    <td>@student.department</td>
+                    <td>@student.email</td>
                     <td>
                         <div class="actions">
-                            <form asp-controller="Student" asp-action="Update" asp-route-id="@student.Id" method="post" asp-antiforgery="true">
-                                <button class="btn btn-warning" type="submit" aria-label="Update @student.Name">Update</button>
+                            <form asp-controller="Student" asp-action="Update" asp-route-id="@student.id" method="post" asp-antiforgery="true">
+                                <button class="btn btn-warning" type="submit" aria-label="Update @student.name">Update</button>
                             </form>
-                            <form asp-controller="Student" asp-action="Delete" asp-route-id="@student.Id" method="post" asp-antiforgery="true">
-                                <button class="btn btn-danger" type="submit" aria-label="Delete @student.Name">Delete</button>
+                            <form asp-controller="Student" asp-action="Delete" asp-route-id="@student.id" method="post" asp-antiforgery="true">
+                                <button class="btn btn-danger" type="submit" aria-label="Delete @student.name">Delete</button>
                             </form>
                         </div>
                     </td>

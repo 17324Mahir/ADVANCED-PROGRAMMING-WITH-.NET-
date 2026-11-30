@@ -1,6 +1,6 @@
 # MyFirstWebAPI
 
-This .NET 10 project reads and writes student records in Azure SQL Database. The student page follows the course's MVC example. The JSON API uses the same table to demonstrate the DTO pattern from the Web API lesson. [Course MVC example](https://github.com/hamid-aiub/.Net_B_Fall_26-27/tree/main/Code_First_B) · [Course Web API example](https://github.com/hamid-aiub/.Net_B_Fall_26-27/tree/main/IntroToWebApi_B)
+This .NET 10 project reads and writes student records in Azure SQL Database. The student page follows the course's MVC example. The JSON API adapts the faculty's `UserController`, `UserDto`, and `AppDbContext` patterns to the student table. [Faculty's Web API controller](https://github.com/hamid-aiub/.Net_B_Fall_26-27/blob/4a7a665b9e4ccf5a3258dcc2b36bbb2606310ccc/IntroToWebApi_B/IntroToWebApi_B/Controllers/UserController.cs) · [Course MVC example](https://github.com/hamid-aiub/.Net_B_Fall_26-27/tree/main/Code_First_B)
 
 ## Run the repaired project on this Mac
 
@@ -11,6 +11,22 @@ dotnet run --launch-profile http
 ```
 
 Open the database check in Chrome. A successful response looks like `{"status":"connected","database":"MyFirstWebAPI"}`. The home page also links to the student table and the JSON response. [Database check](http://localhost:5184/api/database) · [Student page](http://localhost:5184/Student) · [Student JSON](http://localhost:5184/api/students)
+
+## Add your first student in Postman
+
+1. Open a new HTTP request in the Postman desktop app. Select **POST** and paste `http://localhost:5184/api/students` into the URL field.
+2. Under **Body**, select **raw** and **JSON**, then paste the following practice data.
+
+   ```json
+   {
+     "name": "Practice Student",
+     "department": "CSE",
+     "email": "practice@example.com",
+     "password": "PracticeOnly123!"
+   }
+   ```
+
+3. Click **Send** once. The API saves the row in Azure SQL and returns **201 Created** with the student's ID. To read it back, open a **GET** request and paste the **Location** URL from the response headers.
 
 ## Connect a fresh checkout to your own Azure SQL database
 
@@ -42,16 +58,16 @@ ORDER BY name, id;
 
 ## How one request reaches the database
 
-When you open `GET /api/students`, ASP.NET Core routes the request to `GetAll` in `Controllers/StudentsApiController.cs`. That action queries `AppDbContext.Students`. EF Core translates the query to SQL and selects the four fields defined in `Models/StudentListItem.cs`. ASP.NET Core sends those fields back as JSON.
+For `GET /api/students`, ASP.NET Core calls `getStudents()` in `Controllers/StudentsController.cs`. Its constructor receives the database context and stores it in `_context`. The action reads the public student fields from `_context.Students`, fills a list of `StudentDto` objects with a `foreach` loop, and returns it with `Ok(studentDtos)`. You can compare that method with the faculty's `getUsers()`.
 
-A DTO (data transfer object) defines the fields a request accepts or a response returns. For example, `DTOs/CreateStudentDto.cs` accepts a password when creating a student. The entity in `Models/Student.cs` stores the password hash. The response DTO contains only the ID, name, department, and email.
+A DTO (data transfer object) defines the fields a request accepts or a response returns. On **POST**, `CreateStudentDto` holds the JSON from Postman. The controller builds a `Student`, hashes the password, calls `_context.Students.Add(student)`, then calls `_context.SaveChanges()` to write it to Azure SQL. [Request DTO](DTOs/CreateStudentDto.cs) · [Student entity](Model/Student.cs) · [Response DTO](DTOs/StudentDto.cs)
 
 | Method | Path | What it does |
 | --- | --- | --- |
 | GET | `/api/students` | Lists students |
 | GET | `/api/students/{id}` | Reads one student |
 | POST | `/api/students` | Accepts name, email, password, and optional department. Returns 201 with the new ID and a Location header |
-| PUT | `/api/students/{id}` | Replaces the profile fields using name, email, and optional department. Keeps the password and returns 204 |
+| PATCH or PUT | `/api/students/{id}` | Send the full profile with name, email, and optional department. Omitting department clears it. Returns 204 and preserves the password |
 | DELETE | `/api/students/{id}` | Removes the student and returns 204 |
 
 The MVC student page also has two course-example actions. **Update** sets the selected student's department to `CNCS`. **Delete** removes the selected row from Azure SQL. Use a practice student to try either button.

@@ -1,22 +1,27 @@
 using Microsoft.EntityFrameworkCore;
-using MyFirstWebAPI.Models;
+using MyFirstWebAPI.Model;
 
-namespace MyFirstWebAPI.EF;
-
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+namespace MyFirstWebAPI.EF
 {
-    public DbSet<Student> Students => Set<Student>();
-
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    public class AppDbContext : DbContext
     {
-        modelBuilder.Entity<Student>().HasData(new Student
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
-            Id = new Guid("196069a1-37cd-4bb1-84c2-bdcb97e315d3"),
-            Name = "Mr Rahman 101",
-            Department = "CSE",
-            Email = "rahman1@aiub.edu",
-            // A fixed ASP.NET Core Identity hash keeps the migration seed deterministic.
-            PasswordHash = "AQAAAAIAAYagAAAAENeCLnpTHYG+R00h4DEja1wKNtsLT1M5EwY8hT7NvWbZcyAqVxkKb4aMA+aOvgmq7Q=="
-        });
+        }
+
+        public DbSet<Student> Students { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Student>().HasData(new Student
+            {
+                id = new Guid("196069a1-37cd-4bb1-84c2-bdcb97e315d3"),
+                name = "Mr Rahman 101",
+                department = "CSE",
+                email = "rahman1@aiub.edu",
+                // A fixed ASP.NET Core Identity hash keeps the migration seed deterministic.
+                passwordHash = "AQAAAAIAAYagAAAAENeCLnpTHYG+R00h4DEja1wKNtsLT1M5EwY8hT7NvWbZcyAqVxkKb4aMA+aOvgmq7Q=="
+            });
+        }
     }
 }
